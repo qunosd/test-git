@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-5">
+    <h2 class="text-center mb-5">🌍 旅行日记广场</h2>
+
+    <div class="row g-4">
+        <% if (diaries.length === 0) { %>
+            <div class="col-12 text-center">
+                <p class="lead">还没有旅行日记，快去发布你的第一篇吧～</p>
+                <a href="/diary/create" class="btn btn-success">发布日记</a>
+            </div>
+        <% } else { %>
+            <% diaries.forEach(diary => { %>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= diary.title %></h5>
+                            <small class="text-muted">
+                                地点：<%= diary.location || '未知' %> | 
+                                日期：<%= diary.travel_date || '未知' %> | 
+                                作者：<%= diary.username %>
+                            </small>
+                            <p class="card-text mt-2">
+                                <%= diary.content.length > 100 ? diary.content.substring(0, 100) + '...' : diary.content %>
+                            </p>
+                            <a href="/diary/<%= diary.id %>" class="btn btn-outline-primary">查看详情</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,21 @@
+body{
+    background:#f5f7f2;
+    color:#333;
+    font-family: "Segoe UI";
+}
+.hero-section{
+    height:90vh;
+    display:flex;
+    align-items:center;
+    background: linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+.card{
+    border:none;
+    border-radius:18px;
+}
+textarea{
+    min-height:250px;
+}

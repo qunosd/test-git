@@ -1,0 +1,131 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-9">
+
+            <div class="card shadow-lg border-0 p-5">
+
+                <!-- 原始标题 -->
+                <h2 class="fw-bold mb-3">
+                    <%= diary.title %>
+                </h2>
+
+                <!-- AI优化标题 -->
+                <% if (diary.ai_title) { %>
+
+                    <div class="alert alert-success border-0 shadow-sm mb-4">
+
+                        <h5 class="mb-2">
+                            🌿 标题灵感
+                        </h5>
+
+                        <p class="mb-0 fs-5">
+                            <%= diary.ai_title %>
+                        </p>
+
+                    </div>
+
+                <% } %>
+
+                <!-- 基本信息 -->
+                <div class="mb-4 text-muted">
+
+                    <span class="me-3">
+                        📍 地点：
+                        <%= diary.location || '未知' %>
+                    </span>
+
+                    <span class="me-3">
+                        📅 日期：
+                        <%= diary.travel_date || '未知' %>
+                    </span>
+
+                    <span>
+                        ✍️ 作者：
+                        <%= diary.username %>
+                    </span>
+
+                </div>
+
+                <!-- AI旅行总结 -->
+                <% if (diary.summary) { %>
+
+                    <div class="alert alert-light border shadow-sm mb-4">
+
+                        <h5 class="mb-3">
+                            🌍 旅行印象
+                        </h5>
+
+                        <p class="mb-0">
+                            <%= diary.summary %>
+                        </p>
+
+                    </div>
+
+                <% } %>
+
+                <!-- 正文 -->
+                <div class="mb-5">
+
+                    <h4 class="mb-3">
+                        📝 旅行记录
+                    </h4>
+
+                    <p class="lead" style="line-height: 2;">
+                        <%= diary.content %>
+                    </p>
+
+                </div>
+
+                <!-- 作者操作 -->
+                <% if (user && user.id === diary.user_id) { %>
+
+                    <div class="d-flex gap-3 mb-4">
+
+                        <a
+                            href="/diary/edit/<%= diary.id %>"
+                            class="btn btn-warning px-4"
+                        >
+                            ✏️ 编辑日记
+                        </a>
+
+                        <form
+                            action="/diary/<%= diary.id %>?_method=DELETE"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger px-4"
+                                onclick="return confirm('确定删除这篇旅行日记吗？')"
+                            >
+                                🗑️ 删除日记
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                <% } %>
+
+                <!-- 返回按钮 -->
+                <a
+                    href="/diary"
+                    class="btn btn-outline-secondary"
+                >
+                    ← 返回旅行广场
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

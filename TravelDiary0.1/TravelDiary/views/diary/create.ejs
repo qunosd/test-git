@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow p-5">
+                <h3 class="mb-4">✏️ 发布新的旅行日记</h3>
+                
+                <form action="/diary/create" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">日记标题</label>
+                        <input type="text" name="title" class="form-control" required placeholder="比如：我的云南七日游">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">旅行地点</label>
+                        <input type="text" name="location" class="form-control" placeholder="比如：大理、丽江、香格里拉">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">旅行日期</label>
+                        <input type="date" name="travel_date" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日记内容</label>
+                        <textarea name="content" class="form-control" required placeholder="记录你的旅行故事、心情、见闻..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">发布日记</button>
+                    <a href="/diary" class="btn btn-outline-secondary ms-2">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

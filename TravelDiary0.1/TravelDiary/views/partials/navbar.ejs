@@ -1,0 +1,14 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">🌿 TravelDiary</a>
+        <div>
+            <a href="/diary" class="btn btn-light">日记广场</a>
+            <% if(user){ %>
+                <a href="/diary/create" class="btn btn-success">发布日记</a>
+                <a href="/auth/logout" class="btn btn-outline-danger">退出</a>
+            <% } else { %>
+                <a href="/auth/login" class="btn btn-outline-primary">登录</a>
+            <% } %>
+        </div>
+    </div>
+</nav>

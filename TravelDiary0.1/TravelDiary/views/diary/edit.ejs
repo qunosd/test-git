@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<%- include('../partials/navbar') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow p-5">
+                <h3 class="mb-4">✏️ 编辑旅行日记</h3>
+                
+                <form action="/diary/edit/<%= diary.id %>?_method=PUT" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">日记标题</label>
+                        <input type="text" name="title" class="form-control" required value="<%= diary.title %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">旅行地点</label>
+                        <input type="text" name="location" class="form-control" value="<%= diary.location || '' %>">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">日记内容</label>
+                        <textarea name="content" class="form-control" required><%= diary.content %></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-warning">保存修改</button>
+                    <a href="/diary/<%= diary.id %>" class="btn btn-outline-secondary ms-2">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
